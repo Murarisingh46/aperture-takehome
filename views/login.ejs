@@ -8,7 +8,14 @@
     <option value="iyer" <%= login === 'iyer' ? 'selected' : '' %>>Dr Ananya Iyer · Northbank</option>
   </select>
 </label>
-<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<div class="login-password">
+  <label for="password">Password</label>
+  <div class="login-password-controls">
+    <input id="password" name="password" type="password" required autocomplete="current-password"<% if (reviewerMode) { %> aria-describedby="password-hint"<% } %>>
+    <button id="toggle-password" type="button" aria-controls="password" aria-label="Show password" hidden>Show</button>
+  </div>
+  <% if (reviewerMode) { %><p id="password-hint">Use the password printed in your terminal</p><% } %>
+</div>
 <% if(error){ %><p role="alert" class="error"><%= error %></p><% } %>
 <button class="primary" type="submit">Open worklist</button></form>
-</main></body></html>
+</main><script defer src="/assets/login.js"></script></body></html>

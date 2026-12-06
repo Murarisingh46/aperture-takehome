@@ -20,6 +20,7 @@ pool.on('error',()=>console.error('A database connection closed unexpectedly.'))
 const app=express(), port=Number(process.env.PORT || 4385);
 app.disable('x-powered-by');
 app.locals.localOrigin='http://127.0.0.1:'+port;
+app.locals.reviewerMode=process.env.APERTURE_REVIEW_MODE==='1';
 app.set('view engine','ejs');
 app.set('views',resolve('views'));
 app.use(express.urlencoded({extended:false,limit:'320kb'}));

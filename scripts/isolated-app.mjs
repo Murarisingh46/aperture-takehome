@@ -62,7 +62,7 @@ try{
   await writeFile(join(stage,'.env'),'CLARIS_DATABASE_URL='+url+'\n',{mode:0o600});
   app=spawn(process.execPath,['--import','tsx','src/server.ts'],{cwd:stage,
     env:{PATH:process.env.PATH,HOME:process.env.HOME,NODE_ENV:'development',PORT:String(httpPort),
-      CLARIS_DATABASE_URL:url},
+      CLARIS_DATABASE_URL:url,APERTURE_REVIEW_MODE:database==='aperture_review'?'1':'0'},
     stdio:['ignore','pipe','inherit']});
   await new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>reject(Error('Isolated app startup timed out')),20000);
