@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'Patient link'}) %><script defer src="/assets/share.js"></script></head>
+<body><%- include('doctor-top') %><main class="doctor-main"><a class="back-link" href="/doctor/studies/<%= id %>">Back to study</a>
+<div class="page-head"><div><div class="detail-ref code"><%= report.ref %> · v<%= report.version %></div><h1>Patient link</h1></div></div>
+<section class="workcard share-card"><h2><%= report.patient %> · <%= report.study %></h2>
+<% if(link?.active){ %><p class="share-note">Anyone with this link can download signed version <%= report.version %> until <%= stamp(link.expires_at) %>.</p>
+<% if(patientUrl){ %><label for="patient-url">Patient page</label><div class="share-copy"><input id="patient-url" readonly value="<%= patientUrl %>"><button type="button" class="secondary" id="copy-link">Copy link</button></div><p class="share-note" role="status" id="copy-status">Copy the link before leaving this page.</p><% } %>
+<form method="post" action="<%= path %>/revoke"><input type="hidden" name="link_id" value="<%= link.id %>"><button class="secondary" type="submit">Revoke link</button></form>
+<% } else { %><% if(link){ %><p role="status"><%= link.revoked_at?'Revoked '+stamp(link.revoked_at):'Expired '+stamp(link.expires_at) %></p><% } %>
+<p class="share-note">Give the patient seven days to open this report and download the signed PDF.</p><form method="post" action="<%= path %>"><button class="primary" type="submit">Create patient link</button></form><% } %></section></main></body></html>

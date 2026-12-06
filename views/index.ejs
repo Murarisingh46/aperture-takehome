@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'Study worklist'}) %></head>
+<body><div class="shell">
+<aside class="sidebar"><%- include('brand') %>
+<div class="navlabel">Workspace</div>
+<nav aria-label="Workspace">
+<a class="navitem current" href="/" aria-current="page"><%- icon('panels-top-left') %>Study worklist</a>
+<button class="navitem" hx-get="/booking" hx-target="#panel"><%- icon('calendar-plus') %>Book a study</button>
+<a class="navitem" href="/templates"><%- icon('file-text') %>Report templates</a>
+</nav>
+<div class="navlabel second">Quick views</div>
+<nav aria-label="Quick views">
+<button class="navitem" data-queue="pending"><%- icon('circle-dashed') %>Unassigned</button>
+<button class="navitem" data-queue="assigned"><%- icon('circle-check') %>Assigned</button>
+</nav>
+<div class="staff"><span class="avatar"><%= initials(staff.name) %></span><span><b><%= staff.name %></b><small>Front desk</small></span>
+<form action="/logout" method="post"><button class="icon-button" title="Sign out" aria-label="Sign out"><%- icon('log-out') %></button></form></div>
+</aside>
+<main class="workspace"><header class="topbar"><div class="crumb"><%- icon('panels-top-left') %><span>Workspace</span><i>/</i><strong>Study worklist</strong></div>
+<div class="centre"><a href="/templates" class="mobile-templates">Templates</a><%- icon('hospital') %><%= staff.centre %></div></header>
+<div class="content"><div class="page-head"><div><div class="date"><%- icon('calendar-days') %><%= fullDate() %></div><h1>Study worklist</h1></div>
+<button class="primary" hx-get="/booking" hx-target="#panel"><%- icon('plus') %>Book a study</button></div>
+<section id="counts" class="metrics" aria-label="Centre totals" hx-get="/counts" hx-trigger="worklistChanged from:body" hx-swap="innerHTML"><%- include('counts') %></section>
+<section class="workcard" aria-label="Study queue"><div class="queue-head"><div class="queue-title"><span class="queue-symbol"><%- icon('list-filter') %></span><h2>Study queue</h2></div><span class="tz">Times in IST</span></div>
+<form id="filters" action="/" hx-get="/" hx-target="#results" hx-replace-url="true" hx-sync="this:replace" hx-trigger="submit, refreshQueue">
+<input type="hidden" name="page" value="<%= page %>">
+<label class="search"><%- icon('search') %><input type="search" id="q" name="q" value="<%= q %>" placeholder="Search patient, ID, or study…" aria-label="Search patient, ID, or study" autocomplete="off"><kbd>/</kbd></label>
+<label class="select-wrap"><%- icon('scan-line') %><select name="mode" aria-label="Modality"><option value="">All modalities</option><% for(const m of ['CT','MRI','XR','US']){ %><option value="<%= m %>" <%= mode===m?'selected':'' %>><%= m %></option><% } %></select><%- icon('chevron-down') %></label>
+<label class="select-wrap"><%- icon('list-filter') %><select name="queue" aria-label="Assignment status"><% for(const [key,label] of [['all','All assignments'],['pending','Unassigned'],['assigned','Assigned']]){ %><option value="<%= key %>" <%= queue===key?'selected':'' %>><%= label %></option><% } %></select><%- icon('chevron-down') %></label>
+<label class="select-wrap"><%- icon('file-text') %><select name="report" aria-label="Report status"><option value="">All reports</option>
+<option value="final" <%= report==='final'?'selected':'' %>>Signed or amended</option><% for(const [key,label] of Object.entries(reportLabels)){ %><option value="<%= key %>" <%= report===key?'selected':'' %>><%= label %></option><% } %></select><%- icon('chevron-down') %></label>
+</form>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable study queue"><div id="results"><%- include('results') %></div></div>
+<footer class="queue-foot"><span id="range"></span><div><button type="button" id="prev" class="pager" aria-label="Previous page"><%- icon('chevron-left') %></button><span id="page-label"></span><button type="button" id="next" class="pager" aria-label="Next page"><%- icon('chevron-right') %></button></div></footer>
+</section></div></main></div>
+<dialog id="drawer" aria-labelledby="panel-title"><div id="panel"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>

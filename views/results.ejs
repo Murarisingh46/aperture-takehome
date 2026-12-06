@@ -1,0 +1,12 @@
+<table data-page="<%= page %>" data-size="<%= size %>" data-length="<%= rows.length %>" data-next="<%= hasNext %>">
+<thead><tr><th scope="col">Patient</th><th scope="col">Study</th><th scope="col">Radiologist</th><th scope="col">Assignment</th><th scope="col">Report</th><th scope="col">Booked <%- icon('arrow-down') %></th><th scope="col"><span class="sr">Open study</span></th></tr></thead>
+<tbody><% for(const row of rows){ %><tr id="row-<%= row.id %>">
+<td><strong><%= row.patient %></strong><small class="code"><%= row.patient_ref %></small></td>
+<td><div class="study-cell"><span class="mod mod-<%= row.modality %>"><%= row.modality %></span><div><strong><%= row.study %></strong><small class="code"><%= row.ref %></small></div></div></td>
+<td><% if(row.owner){ %><span class="owner"><%= row.owner %></span><% } else { %><span class="muted">No owner</span><% } %></td>
+<td><span class="pill <%= row.owner?'assigned':'pending' %>"><span></span><%= row.owner?'Assigned':'Unassigned' %></span></td>
+<td><span class="report-state report-<%= row.report_state %>"><%= reportLabels[row.report_state] %><% if(row.report_version){ %> · v<%= row.report_version %><% } %></span></td>
+<td class="booked"><%= time(row.booked_at) %><small><%= day(row.booked_at) %></small></td>
+<td><button id="open-<%= row.id %>" class="row-open" hx-get="/orders/<%= row.id %>" hx-target="#panel" aria-label="Open <%= row.ref %> for <%= row.patient %>" title="Open study"><%- icon('panel-right-open') %></button></td>
+</tr><% } %></tbody></table>
+<% if(!rows.length){ %><div class="empty"><%- icon('search-x') %><h3>No matching studies</h3><p>Try another patient, study, or filter.</p><button class="secondary" data-clear>Clear filters</button></div><% } %>

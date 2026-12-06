@@ -1,0 +1,44 @@
+{
+  "name": "aperture-front-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "check": "tsc --noEmit",
+    "db:target": "tsx src/target.ts",
+    "db:setup": "tsx src/setup.ts",
+    "db:doctor": "tsx src/setup-doctor.ts",
+    "db:signing": "tsx src/setup-signing.ts",
+    "db:patient-links": "tsx src/setup-signing.ts patient-links",
+    "db:templates": "tsx src/setup-signing.ts templates",
+    "bench": "node --import tsx scripts/bench/run.mjs",
+    "db:invites": "tsx src/setup-signing.ts invites",
+    "invite": "tsx src/create-invite.ts",
+    "review": "node --import tsx scripts/review.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "htmx.org": "^2.0.11",
+    "lucide-static": "^1.88.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "17.12.0-beta.19",
+    "typescript": "^7.0.2"
+  }
+}

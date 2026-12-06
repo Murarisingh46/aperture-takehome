@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'My studies'}) %></head><body><%- include('doctor-top') %>
+<main class="doctor-main"><div class="date"><%- icon('calendar-days') %><%= fullDate() %></div><h1>My studies</h1>
+<section class="workcard doctor-queue"><div class="queue-head"><h2>Assigned to me</h2><span class="tz"><%= rows.length %> studies</span></div>
+<% if(!rows.length){ %><div class="empty">You have no assigned studies.</div><% } else { %>
+<div class="doctor-scroll"><table><thead><tr><th>Patient</th><th>Study</th><th>Report</th><th></th></tr></thead><tbody>
+<% for(const r of rows){ %><tr><td><strong><%= r.patient %></strong><small class="code"><%= r.patient_ref %></small></td>
+<td><strong><%= r.study %></strong><small class="code"><%= r.ref %></small></td><td><%= r.version?(r.draft_revision===r.revision?'Signed · v'+r.version:'Amendment draft'):r.saved_at?'Draft saved':'Not started' %><% if(r.saved_at){ %><small><%= stamp(r.version && r.revision===r.draft_revision?r.signed_at:r.saved_at) %></small><% } %></td>
+<td><a class="secondary" href="/doctor/studies/<%= r.id %>" aria-label="Open <%= r.ref %>">Open study</a></td></tr><% } %>
+</tbody></table></div><% } %></section></main></body></html>

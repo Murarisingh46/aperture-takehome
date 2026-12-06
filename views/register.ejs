@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'Create account'}) %></head>
+<body class="login-page"><main class="login-card"><%- include('brand') %><h1>Create account</h1>
+<% if(error){ %><p class="error" role="alert"><%= error %></p><% } %>
+<% if(!invite){ %><p>Enter the invite code from your imaging centre.</p><form method="post" action="/register/verify">
+<label>Invite code<input name="code" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100"></label><button class="primary">Continue</button></form>
+<% } else { %><p><%= invite.centre %> · <%= invite.role==='desk'?'Front desk':'Radiologist' %></p>
+<form method="post" action="/register"><input type="hidden" name="code" value="<%= code %>">
+<label>Your name<input required name="name" autocomplete="name" maxlength="80" value="<%= name %>"></label>
+<label>Username<input required name="login" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,39}" value="<%= login %>" aria-describedby="username-help"></label>
+<small id="username-help" class="field-help">3–40 characters. Start with a letter or number. Periods, underscores and hyphens are allowed.</small>
+<label>Password<input type="password" required name="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="password-help"></label>
+<small id="password-help" class="field-help">Use 12–128 characters.</small>
+<button type="submit" class="primary">Create account</button></form><% } %>
+<a href="/login" class="account-link">Back to sign in</a></main></body></html>

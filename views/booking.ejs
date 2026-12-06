@@ -1,0 +1,7 @@
+<div class="drawer-head"><div class="drawer-icon"><%- icon('calendar-plus') %></div><button class="icon-button" data-close aria-label="Close panel"><%- icon('x') %></button></div>
+<h2 id="panel-title">Book a study</h2><p class="panel-sub"><%= staff.centre %></p>
+<form hx-post="/orders" hx-swap="none" hx-disabled-elt="find button[type='submit']" class="panel-form">
+<input type="hidden" name="bookingKey" value="<%= bookingKey %>">
+<label>Patient<select name="patient" required><option value="">Select a registered patient</option><% for(const p of patients){ %><option value="<%= p.id %>"><%= p.name %> · <%= p.ref %></option><% } %></select></label>
+<label>Scan<select name="study" required><% for(const s of studies){ %><option><%= s.name %></option><% } %></select></label>
+<p class="panel-error error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary">Book study</button></div></form>

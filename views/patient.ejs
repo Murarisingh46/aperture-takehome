@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= report?'Your signed report':'Link unavailable' %> · Aperture</title><link rel="stylesheet" href="/assets/styles.css"><link rel="icon" href="/assets/aperture.svg"></head>
+<body class="login-page"><main class="login-card patient-card"><%- include('brand') %>
+<% if(report){ %><div class="detail-ref"><%= report.centre %></div><h1>Your signed report</h1><p><%= report.study %> · <%= report.ref %> · Version <%= report.version %></p>
+<dl class="details"><dt>Patient</dt><dd><%= report.patient %></dd><dt>Signed by</dt><dd><%= report.signer %></dd><dt>Signed on</dt><dd><%= stamp(report.signed_at) %></dd></dl>
+<a class="primary" href="<%= downloadPath %>"><%- icon('download') %>Download PDF</a><p class="share-note">Link expires <%= stamp(report.expires_at) %>.</p>
+<% } else { %><h1>Link unavailable</h1><p>Contact your imaging centre for a new report link.</p><% } %>
+</main></body></html>

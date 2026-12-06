@@ -1,0 +1,10 @@
+node_modules/
+.local/
+.env
+*.log
+
+.env.*
+*.pem
+*.key
+*.pdf
+.DS_Store

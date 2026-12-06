@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'Report templates'}) %></head><body><%- include('doctor-top') %>
+<main class="doctor-main"><a class="back-link" href="/">Study worklist</a><div class="page-head"><div><div class="detail-ref"><%= staff.centre %></div><h1>Report templates</h1></div></div>
+<section class="workcard report-history" aria-label="Available templates"><% for(const t of templates){ %>
+<div class="version-entry"><div><strong><%= t.name %></strong><small><%= t.study %> · Revision <%= t.revision %></small></div>
+<a class="secondary" href="/templates/<%= t.key %>" aria-label="Edit <%= t.study %> template">Edit template</a></div><% } %></section></main></body></html>

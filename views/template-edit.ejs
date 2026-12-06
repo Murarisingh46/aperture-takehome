@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><%- include('head',{title:'Edit template'}) %></head><body><%- include('doctor-top') %>
+<main class="doctor-main"><a class="back-link" href="/templates">Report templates</a><div class="page-head"><div><div class="detail-ref"><%= staff.centre %> · <%= template.study %></div><h1>Edit template</h1></div></div>
+<section class="workcard template-card"><form method="post" class="edit-form" action="/templates/<%= template.key %>">
+<% if(saved){ %><p role="status" class="template-notice">Template saved. New drafts will use this wording.</p><% } %>
+<% if(error){ %><div class="conflict" role="alert"><p><%= error %></p><a href="/templates/<%= template.key %>" target="_blank" rel="noopener">Open latest template</a></div><% } %>
+<input type="hidden" name="revision" value="<%= template.revision %>">
+<div class="editor-field"><label for="template-name">Template name</label><input id="template-name" name="name" required maxlength="100" value="<%= template.name %>"></div>
+<div class="editor-field"><label for="template-findings">Findings wording</label><textarea id="template-findings" name="findings" rows="7" maxlength="12000"><%= template.findings %></textarea></div>
+<div class="editor-field"><label for="template-impression">Impression wording</label><textarea id="template-impression" name="impression" rows="3" maxlength="12000"><%= template.impression %></textarea></div>
+<div class="save-bar"><small>Revision <%= template.revision %></small><button type="submit" class="primary" <%= conflict?'disabled':'' %>>Save template</button></div></form></section></main></body></html>

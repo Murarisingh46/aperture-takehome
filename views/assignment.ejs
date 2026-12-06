@@ -1,0 +1,8 @@
+<div class="drawer-head"><div class="drawer-icon"><%- icon('scan-line') %></div><button class="icon-button" data-close aria-label="Close panel"><%- icon('x') %></button></div>
+<div class="detail-ref code"><%= row.ref %></div><h2 id="panel-title"><%= row.study %></h2>
+<span class="pill <%= row.owner?'assigned':'pending' %>"><span></span><%= row.owner?'Assigned':'Unassigned' %></span>
+<dl class="details"><dt>Patient</dt><dd><%= row.patient %><small class="code"><%= row.patient_ref %></small></dd><dt>Centre</dt><dd><%= staff.centre %></dd><dt>Booked</dt><dd><%= day(row.booked_at) %> · <%= time(row.booked_at) %> IST</dd><dt>Report</dt><dd><%= reportLabels[row.report_state] %><%= row.report_version?' · v'+row.report_version:'' %></dd><dt>Current owner</dt><dd><%= row.owner || 'Unassigned' %></dd></dl>
+<form class="panel-form" hx-post="/orders/<%= row.id %>/assignment" hx-swap="none" hx-disabled-elt="find button[type='submit']">
+<input type="hidden" name="revision" value="<%= row.revision %>">
+<label>Radiologist<select name="reader" required><option value="">Choose a radiologist</option><% for(const r of readers){ %><option value="<%= r.id %>" <%= row.radiologist_id===r.id?'selected':'' %>><%= r.name %></option><% } %></select></label>
+<p class="panel-error error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary">Save assignment</button></div></form>
