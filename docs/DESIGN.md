@@ -4,7 +4,7 @@
 
 Express renders the worklist with EJS. HTMX sends authenticated search and filter requests and replaces the results table. Assignment and booking use side panels. The search stays in the URL, and the client restores the table position after assignment. These interactions need only a small amount of browser state. The application leaves image storage and viewing to the imaging centre’s existing system.
 
-PostgreSQL holds centres, staff, sessions, patients, radiologists and orders. Composite foreign keys prevent an order from referencing another centre’s patient or radiologist. Every staff query derives its centre from the authenticated session. A doctor must also own the assignment. Registration consumes a hashed, expiring invite in the transaction that creates the account. The invite fixes the role and centre. A salted scrypt hash verifies each password.
+PostgreSQL holds centres, staff, sessions, patients, radiologists and orders. Composite foreign keys prevent an order from referencing another centre’s patient or radiologist. Every staff query derives its centre from the authenticated session. A doctor must also own the assignment. A salted scrypt hash verifies each password.
 
 ## Writes and reads
 

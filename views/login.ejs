@@ -1,23 +1,14 @@
 <!doctype html><html lang="en"><head><%- include('head',{title:'Staff sign in'}) %></head>
 <body class="login-page"><main class="login-card"><%- include('brand') %><h1>Staff sign in</h1><p>Open your imaging worklist.</p>
-<% if(created){ %><p class="template-notice" role="status">Account created. Sign in with your new username and password.</p><% } %>
 <form method="post" action="/login">
-<% const accounts = {northbank:'Northbank Imaging', lakeside:'Lakeside Imaging', iyer:'Dr Ananya Iyer · Northbank'};
-   const selected = Object.hasOwn(accounts, login) ? login : (created || login ? '' : 'northbank'); %>
-<div id="account-picker" hidden>
-  <label>Staff account
-    <select id="staff-choice" disabled>
-      <% for (const [username, label] of Object.entries(accounts)) { %>
-        <option value="<%= username %>" <%= selected === username ? 'selected' : '' %>><%= label %></option>
-      <% } %>
-      <option value="" <%= selected === '' ? 'selected' : '' %>>Use my own username</option>
-    </select>
-  </label>
-</div>
-<div id="custom-account">
-  <label>Username<input name="login" id="staff-username" value="<%= login %>" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-</div>
+<label>Staff account
+  <select name="login" autocomplete="username" required>
+    <option value="northbank" <%= !login || login === 'northbank' ? 'selected' : '' %>>Northbank Imaging</option>
+    <option value="lakeside" <%= login === 'lakeside' ? 'selected' : '' %>>Lakeside Imaging</option>
+    <option value="iyer" <%= login === 'iyer' ? 'selected' : '' %>>Dr Ananya Iyer · Northbank</option>
+  </select>
+</label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
 <% if(error){ %><p role="alert" class="error"><%= error %></p><% } %>
 <button class="primary" type="submit">Open worklist</button></form>
-<a class="account-link" href="/register">Create account</a></main><script defer src="/assets/login.js"></script></body></html>
+</main></body></html>

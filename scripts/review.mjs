@@ -32,8 +32,6 @@ await isolatedApp({
     console.log('\nReviewer URL:',base+'/login');
     console.log('Demo usernames: northbank, lakeside, iyer');
     console.log('Password for this run:',demoPassword);
-    console.log('Generate a staff invite in a second terminal:');
-    console.log('npm --prefix "'+stage+'" run --silent invite -- NB desk');
     console.log('Ctrl-C stops the reviewer instance. Its fictional database is disposable.');
     await Promise.race([stop,once(app,'exit')]);
   }

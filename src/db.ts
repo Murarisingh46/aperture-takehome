@@ -38,7 +38,6 @@ export async function initialize(pool:pg.Pool,demoPassword?:string) {
     await db.query(readFileSync(new URL('./doctor-schema.sql',import.meta.url),'utf8'));
     await db.query(readFileSync(new URL('./signing-schema.sql',import.meta.url),'utf8'));
     await db.query(readFileSync(new URL('./patient-links-schema.sql',import.meta.url),'utf8'));
-    await db.query(readFileSync(new URL('./invites-schema.sql',import.meta.url),'utf8'));
     for (const c of centres) {
       const ins=await db.query('INSERT INTO centres(name,code) VALUES($1,$2) ON CONFLICT(code) DO NOTHING RETURNING id',[c.name,c.code]);
       if (!ins.rowCount) continue;

@@ -2,7 +2,7 @@ import express, {type Request, type Response, type NextFunction} from 'express';
 import {createHash, randomBytes, randomUUID, timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {registrationRouter,staffPasswordHash} from './accounts.js';
+import {staffPasswordHash} from './accounts.js';
 import {studies} from './db.js';
 import {patientRouter} from './patient-links.js';
 import {templatesRouter} from './templates.js';
@@ -52,15 +52,14 @@ app.use((req,res,next)=>{
   next();
 });
 app.use('/patient',patientRouter(pool));
-app.use('/register',registrationRouter(pool));
-app.get('/login',(req,res)=>res.render('login',{error:'',login:'',created:req.query.created==='1'}));
+app.get('/login',(_req,res)=>res.render('login',{error:'',login:''}));
 app.post('/login',async(req,res)=>{
   const login=String(req.body.login || '').trim().toLowerCase();
   const {rows}=await pool.query('SELECT * FROM staff WHERE login=$1',[login]);
   const user=rows[0];
   const actual=await staffPasswordHash(String(req.body.password || ''),user?.salt || 'invalid-login');
   if(!user || !timingSafeEqual(Buffer.from(user.password_hash),Buffer.from(actual))) {
-    res.status(401).render('login',{login,created:false,error:'Check your username and password, then try again.'});return;
+    res.status(401).render('login',{login,error:'Check your username and password, then try again.'});return;
   }
   const token=randomBytes(32).toString('hex');
   await pool.query("INSERT INTO sessions VALUES($1,$2,now()+interval '12 hours')",[digest(token),user.id]);

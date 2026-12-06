@@ -6,8 +6,7 @@ async function migrate(){
   const migrations=new Map([
     ['signing',['signed report','./signing-schema.sql']],
     ['patient-links',['patient link','./patient-links-schema.sql']],
-    ['templates',['report template','./templates-schema.sql']],
-    ['invites',['staff invite','./invites-schema.sql']]
+    ['templates',['report template','./templates-schema.sql']]
   ]);
   const migration=migrations.get(process.argv[2] || 'signing');
   if(!migration) throw new Error('Unknown migration.');

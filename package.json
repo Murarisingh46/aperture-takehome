@@ -14,8 +14,6 @@
     "db:patient-links": "tsx src/setup-signing.ts patient-links",
     "db:templates": "tsx src/setup-signing.ts templates",
     "bench": "node --import tsx scripts/bench/run.mjs",
-    "db:invites": "tsx src/setup-signing.ts invites",
-    "invite": "tsx src/create-invite.ts",
     "review": "node --import tsx scripts/review.mjs"
   },
   "engines": {
